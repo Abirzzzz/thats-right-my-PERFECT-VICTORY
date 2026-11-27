@@ -15,16 +15,16 @@ const client = new Client({
 });
 
 client.on("ready", () => {
-  console.log(`workin/, (logged as): ${client.user.username}#${client.user.discriminator}`)
+  console.log(`user ${client.user.username}`)
 })
 
 client.on("messageCreate", async (message) => {
   if (message.author.id !== client.user.id) return
   if (!message.guild) return
 
-  const content = message.content.trim().toLowerCase()
+  const primo = message.content.trim().toLowerCase()
 
-  if (content === "gr") {
+  if (primo === "gr") {
     try {
       await message.delete().catch(() => {})
       await handleGetRoles(message)
